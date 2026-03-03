@@ -29,7 +29,10 @@ public class ProductController : ControllerBase
         {
             p.Id,
             Code = p.Sku,
-            Name = p.Sku,
+            p.Name,
+            p.Category,
+            p.FdaCompliance,
+            p.LotTracked,
             Uom = uoms.TryGetValue(p.UomId, out var uomCode) ? uomCode : string.Empty
         }));
     }

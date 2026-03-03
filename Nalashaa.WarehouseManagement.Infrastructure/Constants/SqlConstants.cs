@@ -3,60 +3,67 @@ namespace Nalashaa.WarehouseManagement.Infrastructure.Constants;
 public static class SqlConstants
 {
     // FacilityTypes
-    public const string FacilityType_Insert = "INSERT INTO FacilityTypes (Id, Code, Description) VALUES (@Id, @Code, @Description)";
-    public const string FacilityType_Update = "UPDATE FacilityTypes SET Code = @Code, Description = @Description WHERE Id = @Id";
-    
+    public const string FacilityType_Insert = "INSERT INTO [Master].[FacilityTypes] (Id, Name, Description) VALUES (@Id, @Name, @Description)";
+    public const string FacilityType_Update = "UPDATE [Master].[FacilityTypes] SET Name = @Name, Description = @Description WHERE Id = @Id";
+
     // Facilities
-    public const string Facility_Insert = "INSERT INTO Facilities (Id, Name, FacilityTypeId) VALUES (@Id, @Name, @FacilityTypeId)";
-    public const string Facility_Update = "UPDATE Facilities SET Name = @Name, FacilityTypeId = @FacilityTypeId WHERE Id = @Id";
+    public const string Facility_Insert = "INSERT INTO [Master].[Facilities] (Id, Name, Code, CompanyId, FacilityTypeId, State, Country, Status) VALUES (@Id, @Name, @Code, @CompanyId, @FacilityTypeId, @State, @Country, @Status)";
+    public const string Facility_Update = "UPDATE [Master].[Facilities] SET Name = @Name, Code = @Code, CompanyId = @CompanyId, FacilityTypeId = @FacilityTypeId, State = @State, Country = @Country, Status = @Status WHERE Id = @Id";
 
     public const string Facility_GetByType = @"
-        SELECT f.Id, f.Name, f.FacilityTypeId
-        FROM   Facilities f
-        INNER JOIN FacilityTypes ft ON f.FacilityTypeId = ft.Id
-        WHERE  ft.Code = @Type";
+        SELECT f.Id, f.Name, f.Code, f.FacilityTypeId, f.State, f.Country, f.Status
+        FROM   [Master].[Facilities] f
+        INNER JOIN [Master].[FacilityTypes] ft ON f.FacilityTypeId = ft.Id
+        WHERE  ft.Name = @Type";
 
     // Uoms
-    public const string Uom_Insert = "INSERT INTO Uoms (Id, Code, Description) VALUES (@Id, @Code, @Description)";
-    public const string Uom_Update = "UPDATE Uoms SET Code = @Code, Description = @Description WHERE Id = @Id";
+    public const string Uom_Insert = "INSERT INTO [Master].[Uoms] (Id, Code, Description) VALUES (@Id, @Code, @Description)";
+    public const string Uom_Update = "UPDATE [Master].[Uoms] SET Code = @Code, Description = @Description WHERE Id = @Id";
 
     // Products
-    public const string Product_Insert = "INSERT INTO Products (Id, Sku, UomId, SafetyThreshold) VALUES (@Id, @Sku, @UomId, @SafetyThreshold)";
-    public const string Product_Update = "UPDATE Products SET Sku = @Sku, UomId = @UomId, SafetyThreshold = @SafetyThreshold WHERE Id = @Id";
+    public const string Product_Insert = "INSERT INTO [Master].[Products] (Id, Sku, Name, Category, UomId, FdaCompliance, LotTracked, Serialized, ReorderLevel, SafetyStock, MaxStockLevel, LeadTimeDays, PreferredSupplierId, UnitPrice) VALUES (@Id, @Sku, @Name, @Category, @UomId, @FdaCompliance, @LotTracked, @Serialized, @ReorderLevel, @SafetyStock, @MaxStockLevel, @LeadTimeDays, @PreferredSupplierId, @UnitPrice)";
+    public const string Product_Update = "UPDATE [Master].[Products] SET Sku = @Sku, Name = @Name, Category = @Category, UomId = @UomId, FdaCompliance = @FdaCompliance, LotTracked = @LotTracked, Serialized = @Serialized, ReorderLevel = @ReorderLevel, SafetyStock = @SafetyStock, MaxStockLevel = @MaxStockLevel, LeadTimeDays = @LeadTimeDays, PreferredSupplierId = @PreferredSupplierId, UnitPrice = @UnitPrice WHERE Id = @Id";
 
     public const string Product_GetByCode = @"
-        SELECT Id, Sku, UomId, SafetyThreshold
-        FROM   Products
+        SELECT Id, Sku, Name, Category, UomId, FdaCompliance, LotTracked, Serialized,
+               ReorderLevel, SafetyStock, MaxStockLevel, LeadTimeDays, PreferredSupplierId, UnitPrice
+        FROM   [Master].[Products]
         WHERE  Sku = @Code";
 
     public const string Product_Search = @"
-        SELECT p.Id, p.Sku, p.UomId, p.SafetyThreshold
-        FROM   Products p
+        SELECT p.Id, p.Sku, p.Name, p.Category, p.UomId
+        FROM   [Master].[Products] p
         WHERE  p.Sku LIKE @Search";
 
     // Suppliers
-    public const string Supplier_Insert = "INSERT INTO Suppliers (Id, Name, Status) VALUES (@Id, @Name, @Status)";
-    public const string Supplier_Update = "UPDATE Suppliers SET Name = @Name, Status = @Status WHERE Id = @Id";
+    public const string Supplier_Insert = "INSERT INTO [Master].[Suppliers] (Id, Code, Name, FdaRegistered, ContactEmail, LeadTimeDays, QualityRating, Status) VALUES (@Id, @Code, @Name, @FdaRegistered, @ContactEmail, @LeadTimeDays, @QualityRating, @Status)";
+    public const string Supplier_Update = "UPDATE [Master].[Suppliers] SET Code = @Code, Name = @Name, FdaRegistered = @FdaRegistered, ContactEmail = @ContactEmail, LeadTimeDays = @LeadTimeDays, QualityRating = @QualityRating, Status = @Status WHERE Id = @Id";
 
     // Racks
-    public const string Rack_Insert = "INSERT INTO Racks (Id, FacilityId, Code) VALUES (@Id, @FacilityId, @Code)";
-    public const string Rack_Update = "UPDATE Racks SET FacilityId = @FacilityId, Code = @Code WHERE Id = @Id";
+    public const string Rack_Insert = "INSERT INTO [Master].[Racks] (Id, FacilityId, Code) VALUES (@Id, @FacilityId, @Code)";
+    public const string Rack_Update = "UPDATE [Master].[Racks] SET FacilityId = @FacilityId, Code = @Code WHERE Id = @Id";
 
     // Bins
-    public const string Bin_Insert = "INSERT INTO Bins (Id, RackId, Code, Capacity) VALUES (@Id, @RackId, @Code, @Capacity)";
-    public const string Bin_Update = "UPDATE Bins SET RackId = @RackId, Code = @Code, Capacity = @Capacity WHERE Id = @Id";
+    public const string Bin_Insert = "INSERT INTO [Master].[Bins] (Id, RackId, Code, Capacity) VALUES (@Id, @RackId, @Code, @Capacity)";
+    public const string Bin_Update = "UPDATE [Master].[Bins] SET RackId = @RackId, Code = @Code, Capacity = @Capacity WHERE Id = @Id";
 
     // BomHeader
-    public const string BomHeader_Insert = "INSERT INTO BomHeader (Id, ParentId) VALUES (@Id, @ParentId)";
-    public const string BomHeader_Update = "UPDATE BomHeader SET ParentId = @ParentId WHERE Id = @Id";
+    public const string BomHeader_Insert = "INSERT INTO [Master].[BomHeader] (Id, BOM_Code, Finished_Good, Revision, Effective_Date, Status) VALUES (@Id, @BOM_Code, @Finished_Good, @Revision, @Effective_Date, @Status)";
+    public const string BomHeader_Update = "UPDATE [Master].[BomHeader] SET BOM_Code = @BOM_Code, Finished_Good = @Finished_Good, Revision = @Revision, Effective_Date = @Effective_Date, Status = @Status WHERE Id = @Id";
 
     // BomComponents
-    public const string BomComponent_Insert = "INSERT INTO BomComponents (Id, BomId, ChildId, QuantityRequired) VALUES (@Id, @BomId, @ChildId, @QuantityRequired)";
-    public const string BomComponent_Update = "UPDATE BomComponents SET BomId = @BomId, ChildId = @ChildId, QuantityRequired = @QuantityRequired WHERE Id = @Id";
+    public const string BomComponent_Insert = "INSERT INTO [Master].[BomComponents] (Id, BomHeaderId, ComponentProductId, Qty_per_Unit, Scrap_Percentage, IsCritical) VALUES (@Id, @BomHeaderId, @ComponentProductId, @Qty_per_Unit, @Scrap_Percentage, @IsCritical)";
+    public const string BomComponent_Update = "UPDATE [Master].[BomComponents] SET BomHeaderId = @BomHeaderId, ComponentProductId = @ComponentProductId, Qty_per_Unit = @Qty_per_Unit, Scrap_Percentage = @Scrap_Percentage, IsCritical = @IsCritical WHERE Id = @Id";
+    public const string BomComponent_GetByBomHeaderId = @"
+        SELECT bc.*, p.Sku AS Material_ID, p.Name AS Material_Name, u.Code AS UOM
+        FROM   [Master].[BomComponents] bc
+        JOIN   [Master].[Products] p ON bc.ComponentProductId = p.Id
+        LEFT JOIN [Master].[Uoms]  u ON p.UomId = u.Id
+        WHERE  bc.BomHeaderId = @BomHeaderId";
 
     // ReasonCodes
-    public const string ReasonCode_Insert = "INSERT INTO ReasonCodes (Id, Code, Description) VALUES (@Id, @Code, @Description)";
-    public const string ReasonCode_Update = "UPDATE ReasonCodes SET Code = @Code, Description = @Description WHERE Id = @Id";
+    public const string ReasonCode_Insert = "INSERT INTO [Master].[ReasonCodes] (Id, Code, Description) VALUES (@Id, @Code, @Description)";
+    public const string ReasonCode_Update = "UPDATE [Master].[ReasonCodes] SET Code = @Code, Description = @Description WHERE Id = @Id";
 
     // ?? InternalTransferOrders ????????????????????????????????????????????????
     public const string Transfer_GetAll = @"
@@ -171,29 +178,31 @@ public static class SqlConstants
         VALUES (@Id, @ProductId, @BinId, @LotNumber, @Quantity,
                 @TransactionType, @ReferenceId, @TransactionDate)";
 
-    // ?? BOM Explosion (recursive CTE) ?????????????????????????????????????????
+    // ?? BOM Explosion (recursive CTE) — updated for new Master schema ?????????
     public const string Bom_ExplodeByProduct = @"
         WITH BomTree AS
         (
-            SELECT bc.ChildId                                       AS ProductId,
+            SELECT bc.ComponentProductId                                AS ProductId,
                    p.Sku,
-                   CAST(bc.QuantityRequired AS DECIMAL(18,2))       AS QuantityRequired,
-                   1                                                AS Level
-            FROM   BomHeader     bh
-            JOIN   BomComponents bc  ON bc.BomId  = bh.Id
-            JOIN   Products      p   ON p.Id      = bc.ChildId
-            WHERE  bh.ParentId = @ProductId
+                   CAST(bc.Qty_per_Unit AS DECIMAL(18,4))               AS QuantityRequired,
+                   1                                                    AS Level
+            FROM   [Master].[BomHeader]     bh
+            JOIN   [Master].[BomComponents] bc  ON bc.BomHeaderId    = bh.Id
+            JOIN   [Master].[Products]      p   ON p.Id              = bc.ComponentProductId
+            WHERE  bh.Finished_Good = @ProductId
+              AND  bh.Status        = 'Active'
 
             UNION ALL
 
-            SELECT bc2.ChildId,
+            SELECT bc2.ComponentProductId,
                    p2.Sku,
-                   CAST(bt.QuantityRequired * bc2.QuantityRequired AS DECIMAL(18,2)),
+                   CAST(bt.QuantityRequired * bc2.Qty_per_Unit AS DECIMAL(18,4)),
                    bt.Level + 1
-            FROM   BomTree       bt
-            JOIN   BomHeader     bh2 ON bh2.ParentId = bt.ProductId
-            JOIN   BomComponents bc2 ON bc2.BomId    = bh2.Id
-            JOIN   Products      p2  ON p2.Id        = bc2.ChildId
+            FROM   BomTree                  bt
+            JOIN   [Master].[BomHeader]     bh2 ON bh2.Finished_Good = bt.ProductId
+                                                AND bh2.Status        = 'Active'
+            JOIN   [Master].[BomComponents] bc2 ON bc2.BomHeaderId   = bh2.Id
+            JOIN   [Master].[Products]      p2  ON p2.Id             = bc2.ComponentProductId
         )
         SELECT ProductId, Sku, QuantityRequired, Level
         FROM   BomTree
@@ -309,12 +318,12 @@ public static class SqlConstants
             pti.LotNumber,
             pti.AllocatedQty  AS DispatchedQty
         FROM   DispatchDetails dd
-        INNER JOIN InternalTransferOrders        o   ON o.Id   = dd.TransferOrderId
-        INNER JOIN Facilities                    src ON src.Id = o.SourceFacilityId
-        INNER JOIN Facilities                    dst ON dst.Id = o.DestinationFacilityId
-        INNER JOIN PickTasks                     pt  ON pt.TransferOrderId = o.Id
-        INNER JOIN PickTaskItems                 pti ON pti.PickTaskId     = pt.Id
-        INNER JOIN Products                      p   ON p.Id  = pti.ProductId
-        INNER JOIN Uoms                          u   ON u.Id  = p.UomId
+        INNER JOIN InternalTransferOrders   o   ON o.Id   = dd.TransferOrderId
+        INNER JOIN [Master].[Facilities]    src ON src.Id = o.SourceFacilityId
+        INNER JOIN [Master].[Facilities]    dst ON dst.Id = o.DestinationFacilityId
+        INNER JOIN PickTasks                pt  ON pt.TransferOrderId = o.Id
+        INNER JOIN PickTaskItems            pti ON pti.PickTaskId     = pt.Id
+        INNER JOIN [Master].[Products]      p   ON p.Id  = pti.ProductId
+        INNER JOIN [Master].[Uoms]          u   ON u.Id  = p.UomId
         WHERE  dd.TransferOrderId = @TransferOrderId";
 }

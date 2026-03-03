@@ -22,5 +22,9 @@ public interface ISupplierRepository : IBaseRepository<Supplier> { }
 public interface IRackRepository : IBaseRepository<Rack> { }
 public interface IBinRepository : IBaseRepository<Bin> { }
 public interface IBomHeaderRepository : IBaseRepository<BomHeader> { }
-public interface IBomComponentRepository : IBaseRepository<BomComponent> { }
+public interface IBomComponentRepository : IBaseRepository<BomComponent>
+{
+    Task<IEnumerable<dynamic>> GetByBomHeaderIdAsync(Guid bomHeaderId);
+}
 public interface IReasonCodeRepository : IBaseRepository<ReasonCode> { }
+public interface IWarehouseRepository : IBaseRepository<Warehouse> { }

@@ -36,6 +36,7 @@ Thumbs.db
 publish/
 **/publish/
 
-# Secrets
-appsettings.Development.json
-secrets.json
+# SQL Server / SSDT
+*.dbmdl
+*.jfm
+

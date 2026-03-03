@@ -17,10 +17,10 @@ public class FacilityController : ControllerBase
         if (!string.IsNullOrWhiteSpace(type))
         {
             var filtered = await _service.GetByTypeAsync(type);
-            return Ok(filtered.Select(f => new { f.Id, f.Name, Type = type }));
+            return Ok(filtered.Select(f => new { f.Id, f.Name, f.Code, f.State, f.Country, f.Status, Type = type }));
         }
 
         var all = await _service.GetAllAsync();
-        return Ok(all.Select(f => new { f.Id, f.Name }));
+        return Ok(all.Select(f => new { f.Id, f.Name, f.Code, f.State, f.Country, f.Status }));
     }
 }
